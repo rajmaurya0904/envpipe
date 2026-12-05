@@ -1,8 +1,9 @@
 # envpipe
 
-**Securely inject secrets from cloud parameter stores or encrypted files into any child process stdin/env without writing decrypted values to disk.**
+**Inject secrets from cloud stores or encrypted files directly into child processes without ever writing them to disk, keeping your pipelines safe.**
 
-Managing local `.env` files or CI secret injection often leads to accidental leakage into logs, shared disk storage, or unencrypted backups. `envpipe` bridges secrets directly into memory for short-lived child processes.
+Local `.env` files or CI secret injection often leak secrets into logs, shared disks, or unencrypted backups.
+Writing decrypted values to disk can expose them to unauthorized access, making pipelines vulnerable.
 
 ## Example
 
