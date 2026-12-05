@@ -31,8 +31,12 @@ pip install -e ".[dev]"
 
 ## Limitations
 
-- Does not manage persistent secret storage or rotation.
-- Only supports local child process spawning.
+- Does **not** provide persistent secret storage, rotation, or lifecycle management; it only injects secrets at runtime.
+- Only supports spawning local child processes; it cannot inject secrets into remote services or containers.
+- No built‑in validation of secret integrity or authenticity – it trusts the source you configure.
+- Not tested on Windows platforms; the current CI runs on Linux/macOS only.
+- Requires Python 3.8+ and the presence of the target executable in the current environment.
+- Secrets are kept in memory only; if the child process logs environment variables, they may still be exposed.
 
 ## Development
 
